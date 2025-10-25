@@ -1,0 +1,120 @@
+-- Axin Hub GUI Script for Roblox Studio
+-- Credits: Script made by redguy0129, Axin clan owner - Arise
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local StarterGui = game:GetService("StarterGui")
+
+-- Create ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "AxinHubGui"
+screenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+screenGui.ResetOnSpawn = true
+
+-- Create Loading Screen
+local loadingFrame = Instance.new("Frame")
+loadingFrame.Size = UDim2.new(1, 0, 1, 0)
+loadingFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+loadingFrame.BackgroundTransparency = 0.2
+loadingFrame.Parent = screenGui
+
+local loadingText = Instance.new("TextLabel")
+loadingText.Size = UDim2.new(0.5, 0, 0.2, 0)
+loadingText.Position = UDim2.new(0.25, 0, 0.4, 0)
+loadingText.BackgroundTransparency = 1
+loadingText.Text = "Axin Hub Loading...\nScript made by redguy0129\nAxin clan owner - Arise"
+loadingText.TextColor3 = Color3.fromRGB(255, 255, 255)
+loadingText.TextScaled = true
+loadingText.Font = Enum.Font.SourceSansBold
+loadingText.Parent = loadingFrame
+
+-- Create Main GUI (Cool GUI)
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0.4, 0, 0.6, 0)
+mainFrame.Position = UDim2.new(0.3, 0, 0.2, 0)
+mainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+mainFrame.BackgroundTransparency = 0.1
+mainFrame.Visible = false
+mainFrame.Parent = screenGui
+
+-- Add Corner Rounding for Cool Effect
+local uiCorner = Instance.new("UICorner")
+uiCorner.CornerRadius = UDim.new(0, 10)
+uiCorner.Parent = mainFrame
+
+-- Add Title to Main GUI
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Size = UDim2.new(1, 0, 0.15, 0)
+titleLabel.Position = UDim2.new(0, 0, 0, 0)
+titleLabel.BackgroundTransparency = 1
+titleLabel.Text = "Axin Hub - Brookhaven"
+titleLabel.TextColor3 = Color3.fromRGB(0, 255, 255)
+titleLabel.TextScaled = true
+titleLabel.Font = Enum.Font.GothamBlack
+titleLabel.Parent = mainFrame
+
+-- Add Example Button
+local button = Instance.new("TextButton")
+button.Size = UDim2.new(0.8, 0, 0.1, 0)
+button.Position = UDim2.new(0.1, 0, 0.2, 0)
+button.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+button.Text = "Activate Cool Feature"
+button.TextColor3 = Color3.fromRGB(255, 255, 255)
+button.TextScaled = true
+button.Font = Enum.Font.SourceSansBold
+button.Parent = mainFrame
+
+local buttonCorner = Instance.new("UICorner")
+buttonCorner.CornerRadius = UDim.new(0, 8)
+buttonCorner.Parent = button
+
+-- Add Credits Label
+local creditsLabel = Instance.new("TextLabel")
+creditsLabel.Size = UDim2.new(1, 0, 0.1, 0)
+creditsLabel.Position = UDim2.new(0, 0, 0.9, 0)
+creditsLabel.BackgroundTransparency = 1
+creditsLabel.Text = "Made by redguy0129 | Axin Clan - Arise"
+creditsLabel.TextColor3 = Color3.fromRGB(150, 150, 150)
+creditsLabel.TextScaled = true
+creditsLabel.Font = Enum.Font.SourceSans
+creditsLabel.Parent = mainFrame
+
+-- Loading Screen Animation
+local function loadingAnimation()
+    for i = 1, 10 do
+        loadingText.Text = "Axin Hub Loading" .. string.rep(".", i % 4)
+        wait(0.3)
+    end
+end
+
+-- Show Loading Screen, then Transition to Main GUI
+coroutine.wrap(function()
+    loadingAnimation()
+    loadingFrame.Visible = false
+    mainFrame.Visible = true
+end)()
+
+-- Example Button Functionality (Add your Brookhaven features here)
+button.MouseButton1Click:Connect(function()
+    print("Cool feature activated!")
+    -- Example: Change player walk speed (safe for Roblox Studio testing)
+    if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
+        LocalPlayer.Character.Humanoid.WalkSpeed = 32 -- Double default speed
+        StarterGui:SetCore("SendNotification", {
+            Title = "Axin Hub",
+            Text = "Speed Boost Activated!",
+            Duration = 3
+        })
+    end
+end)
+
+-- Add Toggle Keybind (Press 'E' to show/hide GUI)
+local UserInputService = game:GetService("UserInputService")
+local guiVisible = true
+
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+    if not gameProcessed and input.KeyCode == Enum.KeyCode.E then
+        guiVisible = not guiVisible
+        mainFrame.Visible = guiVisible
+    end
+end)
